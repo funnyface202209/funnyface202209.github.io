@@ -77,7 +77,7 @@ footer.ff-footer{text-align:left;font-family:"Noto Sans TC","Microsoft JhengHei"
 #dates small.paired i{display:block;background:var(--dot);width:8px;height:8px;border-radius:50%;padding:0;min-height:0}
 #dates small.paired span{display:inline;padding:0;min-height:0;background:none}
 @media(max-width:800px){#dates small.paired{background:none;padding:2px 0}#dates small.paired span{display:none}}
-</style></head><body id="top"><ff-site-menu></ff-site-menu><script>
+</style><style>#prev:disabled{opacity:.35;cursor:default}#dates .ended,.ended,.past-events article{filter:grayscale(.9);color:#585858;background:#f0efec}.past-events{margin:16px 0}.past-events summary{cursor:pointer;padding:12px;font-weight:bold}.day .ended{display:block;font-size:12px;overflow-wrap:anywhere;border-radius:5px;padding:3px}</style></head><body id="top"><ff-site-menu></ff-site-menu><script>
 (()=>{
 const host=document.querySelector('ff-site-menu'),root=host.attachShadow({mode:'open'}),base='https://funnyface202209.github.io/';
 root.innerHTML=`<style>
@@ -204,6 +204,8 @@ const schedule=[
 ['2027-02-01',3,3,'挖災！','挖災！哩甘災？','09:30–17:00','小一～小四（小五、小六限舊生）','大基地',winter+'disaster'],
 ['2027-02-14',1,0,'小星星','五感體驗｜小星星','10:30–11:30','2 歲～中班','大基地',five+'#february'],
 ['2027-03-14',1,0,'五感體驗','三月五感體驗｜早上場','10:30–11:30','2 歲～中班','大基地',five,'主題待公布'],
+['2027-02-21',1,1,'草莓學校','草莓學校｜冬日莓園生活學','10:00 基地集合','約 17:00 基地解散','老師帶隊',little+'berry','','每人 $2,380｜採果另計，按台斤秤重收費'],
+['2027-02-21',1,2,'草莓學校','草莓學校｜冬日莓園生活學','13:15 農場集合','16:00 結束','親子同行',group+'berry','','體驗者 $600／陪伴者 $250｜採果另計，按台斤秤重收費'],
 ['2027-05-01',1,2,'小基地大辦桌','小基地大辦桌','16:00 菜餚製作體驗','17:55 入場・18:10 開席','暖西里民活動中心',group+'banquet','','NT$1,200／人｜孩子需由大人全程陪同，不開放單獨報名']
 ];
 // 每個班別只列實際上課日，國定假日及停課日不排課。
@@ -225,6 +227,7 @@ $('week').innerHTML=[...week].map(w=>'<span>'+w+'</span>').join('');
 $('legend').innerHTML=types.map((v,i)=>'<span class="t'+i+'">'+v+'</span>').join('');
 function shift(n){return Date.UTC(D(m).getUTCFullYear(),D(m).getUTCMonth()+n,1)}
 const pairInfo=[
+ ['2027-02-21','草莓學校｜冬日莓園生活學','草莓學校',little+'berry',group+'berry','基地集合','農場集合'],
  ['2026-12-20','新竹找柿做','找柿做',little+'persimmon',group+'persimmon','老師帶隊','親子或大人'],
  ['2027-01-23','台中。橘子。蘿蔔','台中採果',winter+'trip',group+'taichung','過夜遛小孩','親子採收']
 ];
@@ -255,12 +258,12 @@ function pairedCard(a){
 }
 function render(){
  const first=shift(0),next=shift(1),month=D(first).getUTCMonth()+1;
- const filtered=data.filter(a=>!$('kind').value||types[a.k]===$('kind').value);
+ $('prev').disabled=first<=Math.min(...data.map(a=>a.start));const filtered=data.filter(a=>!$('kind').value||types[a.k]===$('kind').value);
  const list=filtered.filter(a=>a.end>=first&&a.start<next);
  $('period').textContent=D(first).getUTCFullYear()+' 年 '+month+' 月';
  let html='<i aria-hidden="true"></i>'.repeat(D(first).getUTCDay());
  for(let t=first;t<next;t+=day){
- const items=combine(list.filter(a=>a.start<=t&&a.end>=t)),num=D(t).getUTCDate(),content='<b>'+num+'</b>'+items.map(tile).join(''),attr=t===now?' aria-current="date"':'';
+ const items=combine(list.filter(a=>a.start<=t&&a.end>=t)),num=D(t).getUTCDate(),content='<b>'+num+'</b>'+items.map(a=>a.end<now?'<small class="ended">'+a.short+' · 已結束</small>':tile(a)).join(''),attr=t===now?' aria-current="date"':'';
  html+=items.length?'<button data-t="'+t+'" aria-pressed="'+(sel===t)+'" aria-label="'+month+'月'+num+'日 '+items.map(a=>a.parts?a.title+' '+a.parts.map(x=>types[x.k]).join('、'):types[a.k]+a.title).join('、')+'"'+attr+'>'+content+'</button>':'<span'+attr+'>'+content+'</span>';
  }
  $('dates').innerHTML=html;
@@ -268,10 +271,10 @@ function render(){
  $('dateTitle').textContent=(sel===null?month+' 月活動':fmt(sel)+'（'+week[D(sel).getUTCDay()]+'）')+' · '+shown.length+' 場';
  $('reset').hidden=sel===null;
  const card=a=>a.parts&&a.parts.length>1?pairedCard(a):single(a.parts?a.parts[0]:a);
- const single=a=>'<article><div><strong>'+fmt(a.start)+(a.start===a.end?'（'+week[D(a.start).getUTCDay()]+'）':'–'+fmt(a.end))+'</strong><span class="badge t'+a.k+'">'+types[a.k]+'</span><em>'+(a.end<now?'已結束':a.status||'')+'</em></div><h3>'+a.title+'</h3><p>'+[a.time,a.ageOrBilling,a.place].join('・')+'</p>'+(a.fee?'<p class="fee">'+a.fee+'</p>':'')+(a.end<now&&a.k<4?'':'<a href="'+base+a.url+'">查看活動</a>')+'</article>';
+ const single=a=>'<article><div><strong>'+fmt(a.start)+(a.start===a.end?'（'+week[D(a.start).getUTCDay()]+'）':'–'+fmt(a.end))+'</strong><span class="badge t'+a.k+'">'+types[a.k]+'</span><em>'+(a.end<now?'已結束':a.status||'')+'</em></div><h3>'+a.title+'</h3><p>'+[a.time,a.ageOrBilling,a.place].join('・')+'</p>'+(a.fee?'<p class="fee">'+a.fee+'</p>':'')+(a.end<now?'':'<a href="'+base+a.url+'">查看活動</a>')+'</article>';
  const active=shown.filter(a=>a.end>=now);
  const past=shown.filter(a=>a.end<now);
- const archive=past.length?'<details class="past-events"'+(active.length?'':' open')+'><summary>已結束的活動（'+past.length+' 場）</summary>'+past.map(card).join('')+'</details>':'';
+ const archive=past.length?'<details class="past-events"'+(sel!==null?' open':'')+'><summary>已結束的活動（'+past.length+' 場）</summary>'+past.map(card).join('')+'</details>':'';
  $('events').innerHTML=active.map(card).join('')+archive||'<p class="empty">這個月還沒有符合的場次，歡迎換個月份或活動類型看看。</p>';
  $('events').scrollTop=0;
 }
