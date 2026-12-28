@@ -99,7 +99,7 @@ body article a.ffhit:focus-visible{outline:3px solid #925418;outline-offset:-3px
 </style><style>
 #events article:has(>a.ffhit){border-radius:16px;padding-inline:10px;margin:4px -8px;border-bottom:0}
 #events article:has(>a.ffhit):not(:last-child)::after{content:"";position:absolute;bottom:-3px;left:10px;right:10px;border-bottom:1px dashed #e1ccab}
-</style></head><body id="top"><style>body>header:first-of-type{display:none!important}html{scroll-padding-top:76px!important}</style><ff-site-menu></ff-site-menu><script>(()=>{
+</style><style>#dates .t6,#days .restday{--dot:#bc4940;background:#ffe1d8;color:#963323}#days .restday{display:block;border-radius:6px;font-size:12px;margin-top:4px;overflow-wrap:anywhere}#events .restnotice,.card.restnotice{border-radius:16px;padding:14px;background:#fff0e7;color:#923628}</style></head><body id="top"><style>body>header:first-of-type{display:none!important}html{scroll-padding-top:76px!important}</style><ff-site-menu></ff-site-menu><script>(()=>{
 const host=document.querySelector('ff-site-menu'),r=host.attachShadow({mode:'open'});
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
 const groups=[
@@ -242,7 +242,7 @@ document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
 document.querySelector('.close').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal&& !modal.matches(':hover'))modal.close()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!finder.hidden){expandFinder(false);choose.focus()}else if(links.classList.contains('open')){toggle(false);menu.focus()}}});
 </script><script>(()=>{
-const $=id=>document.getElementById(id), types=['幼兒活動','遛小孩','揪團大的','冬令營','MV 舞','正音'],week='日一二三四五六';
+const $=id=>document.getElementById(id), types=['幼兒活動','遛小孩','揪團大的','冬令營','MV 舞','正音','休館'],week='日一二三四五六';
 const base='https://funnyface202209.github.io/', little='holiday/little-adventures/#',group='holiday/group-adventures/#',winter='2027winter/#',five='toddler-play/five-senses/';
 // 每筆依序為開始日期、天數、分類、月曆簡稱、名稱、時間、年紀或計費方式、地點、活動網址、狀態、費用說明。
 const schedule=[
@@ -261,7 +261,7 @@ const schedule=[
 ['2027-01-23',1,2,'親子採果','台中。橘子。蘿蔔｜親子採收','預計 10:15 集合','依人數計費','台中東勢',group+'taichung','','每人 $500'],
 ['2027-01-25',5,3,'野地守護','野地守護隊','09:30–17:00','小一～小四（小五、小六限舊生）','大基地',winter+'wild','已額滿'],
 ['2027-02-01',3,3,'挖災！','挖災！哩甘災？','09:30–17:00','小一～小四（小五、小六限舊生）','大基地',winter+'disaster'],
-['2027-02-14',1,0,'小星星','五感體驗｜小星星','10:30–11:30','2 歲～中班','大基地',five+'#february'],
+['2027-02-05',5,6,'春節休息','春節休息','','','',''],['2027-02-14',1,0,'小星星','五感體驗｜小星星','10:30–11:30','2 歲～中班','大基地',five+'#february'],
 ['2027-03-07',1,0,'五感體驗','三月五感體驗｜首場','10:30–11:30','2 歲～中班','大基地',five+'#march','滿 4 位開班'],
 ['2027-03-21',1,1,'喵境夢遊','密室逃脫｜喵境夢遊','時間待公布','老師帶隊','八堵火車站集合',little+'escape','','Miss Game 西門旗艦館｜每人 $2,380｜請自備樂學卡、悠遊卡、一卡通等電子票證乘車。'],
 ['2027-03-28',1,0,'五感預登記','三月五感體驗｜預備加開場','10:30–11:30','2 歲～中班','大基地',five+'#march','3/7 額滿後，滿 4 位加開'],
@@ -329,10 +329,10 @@ function render(){
  }
  $('dates').innerHTML=html;
  const shown=combine(sel===null?list:list.filter(a=>a.start<=sel&&a.end>=sel));
- $('dateTitle').textContent=(sel===null?month+' 月活動':fmt(sel)+'（'+week[D(sel).getUTCDay()]+'）')+' · '+shown.length+' 場';
+ $('dateTitle').textContent=(sel===null?month+' 月活動':fmt(sel)+'（'+week[D(sel).getUTCDay()]+'）')+' · '+shown.filter(a=>a.k!==6).length+' 場';
  $('reset').hidden=sel===null;
  const card=a=>a.parts&&a.parts.length>1?pairedCard(a):single(a.parts?a.parts[0]:a);
- const single=a=>'<article><div><strong>'+fmt(a.start)+(a.start===a.end?'（'+week[D(a.start).getUTCDay()]+'）':'–'+fmt(a.end))+'</strong><span class="badge t'+a.k+'">'+types[a.k]+'</span><em>'+((a.end<now||a.short==='幼兒體操'&&a.end===now)?'已結束':a.status||'')+'</em></div><h3>'+a.title+'</h3><p>'+[a.time,a.ageOrBilling,a.place].join('・')+'</p>'+(a.fee?'<p class="fee">'+a.fee+'</p>':'')+((a.end<now||a.short==='幼兒體操'&&a.end===now)?'':'<a class="ffhit" href="'+base+a.url+'" aria-label="'+a.title+'"></a>')+'</article>';
+ const single=a=>a.k===6?'<article class="restnotice"><strong>2/5（五）～2/9（二）</strong><h3>春節休息</h3></article>':'<article><div><strong>'+fmt(a.start)+(a.start===a.end?'（'+week[D(a.start).getUTCDay()]+'）':'–'+fmt(a.end))+'</strong><span class="badge t'+a.k+'">'+types[a.k]+'</span><em>'+((a.end<now||a.short==='幼兒體操'&&a.end===now)?'已結束':a.status||'')+'</em></div><h3>'+a.title+'</h3><p>'+[a.time,a.ageOrBilling,a.place].join('・')+'</p>'+(a.fee?'<p class="fee">'+a.fee+'</p>':'')+((a.end<now||a.short==='幼兒體操'&&a.end===now)?'':'<a class="ffhit" href="'+base+a.url+'" aria-label="'+a.title+'"></a>')+'</article>';
  const active=shown.filter(a=>(a.end>=now&&!(a.short==='幼兒體操'&&a.end===now)));
  const past=shown.filter(a=>(a.end<now||a.short==='幼兒體操'&&a.end===now));
  const archive=past.length?'<details class="past-events"'+(sel!==null?' open':'')+'><summary>已結束的活動（'+past.length+' 場）</summary>'+past.map(card).join('')+'</details>':'';
