@@ -135,7 +135,7 @@ catalog.outerHTML='<div class="cat"><a href="/#catalog">活動列表</a><button 
 const cat=r.querySelector('.cat');
 nav.insertAdjacentHTML('beforeend','<aside class="series" hidden>'+quick.map(([u,n,d])=>'<a href="'+u+'">'+n+'<small>'+d+'</small></a>').join('')+'</aside>');
 const series=r.querySelector('.series'),local=null;
-r.insertAdjacentHTML('beforeend',`<style>
+nav.insertAdjacentHTML('afterend',`<style>
 .cat{background:transparent}.series{grid-template-columns:1fr 1fr}.series a{white-space:normal;padding:14px 8px}.series small{display:block;font-weight:400;margin-top:4px}.series a:last-child{grid-column:1/-1}
 .strip{display:flex;justify-content:center;align-items:center;gap:10px;padding:4px;background:#fff5df;border-bottom:1px solid #ecdcb8;font:700 14px/1.4 system-ui}
 .strip a,.strip button{padding:7px 10px}.strip button{background:white}.choices{display:flex;flex-direction:column;width:min(380px,96vw);right:max(2vw,50% - 190px)}.choices[hidden]{display:none}.choices a[aria-current]{outline:2px solid #dd9141}
@@ -144,7 +144,7 @@ r.insertAdjacentHTML('beforeend',`<style>
 const pairs=[[cat,series],[find,finder]];
 if(local){
  const [title,home,items]=local;
- r.insertAdjacentHTML('beforeend','<section class="strip"><a href="'+home+'">← 看全部'+title+'</a><button aria-expanded="false">切換活動 ▾</button></section><aside class="choices" hidden>'+items.map(([u,n])=>'<a href="'+u+'">'+n+'</a>').join('')+'</aside>');
+ nav.insertAdjacentHTML('afterend','<section class="strip"><a href="'+home+'">← 看全部'+title+'</a><button aria-expanded="false">切換活動 ▾</button></section><aside class="choices" hidden>'+items.map(([u,n])=>'<a href="'+u+'">'+n+'</a>').join('')+'</aside>');
  const strip=r.querySelector('.strip'),choices=r.querySelector('.choices');
  pairs.push([strip,choices]);
  strip.querySelector("a").onclick=()=>{if(location.hash===home)window.scrollTo({top:0,behavior:"smooth"})};
