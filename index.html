@@ -283,8 +283,8 @@ const schedule=[
 ['2027-03-28',1,0,'五感體驗','三月五感體驗｜預備加開場','10:30–11:30','2 歲～中班','大基地',five+'#march','3/7 額滿後，滿 4 位加開'],
 ['2027-02-21',1,1,'莓好日子','莓好日子','08:00–15:30','小基地集合','老師帶隊',little+'berry','','每人 $2,380｜採果另計，按台斤秤重收費'],
 ['2027-02-21',1,2,'莓好日子','莓好日子','09:15 農場集合','09:30 開始','親子同行',group+'berry','','體驗者 $600／陪伴者 $250｜採果另計，每人 $50 採摘抵用券可累加。滷肉飯便當可加購 $180'],
-['2027-05-02',1,1,'勇闖基隆嶼','基隆嶼','暫定 08:15–16:00','碧砂漁港集合','小基地解散',little+'island','','小一～小六｜暫定 $2,100'],
-['2027-05-02',1,2,'勇闖基隆嶼','基隆嶼','暫定 08:15–13:00','碧砂漁港集合、解散','親子同行',group+'island','','票價詳見活動頁'],
+['2027-05-02',1,1,'勇闖基隆嶼','基隆嶼','08:15 碧砂漁港碼頭集合，清點乘客名單','09:00～12:30 四合一行程','暫定 16:00 小基地解散',little+'island','','登島、繞島、登燈塔、潮境藍色公路海上巡航，約 3.5～4 小時。含基本船險。小一～小六｜暫定 $2,100'],
+['2027-05-02',1,2,'勇闖基隆嶼','基隆嶼','08:15 碧砂漁港碼頭集合，清點乘客名單','09:00～12:30 四合一行程','暫定 13:00 碧砂漁港解散',group+'island','','登島、繞島、登燈塔、潮境藍色公路海上巡航，約 3.5～4 小時。含基本船險。票價詳見活動頁'],
 ['2027-05-01',1,2,'小基地大辦桌','小基地大辦桌','16:00 菜餚製作體驗','17:55 入場・18:10 開席','暖西里民活動中心',group+'banquet','','NT$1,200／人｜孩子需由大人全程陪同，不開放單獨報名']
 ];
 // 每個班別只列實際上課日，國定假日及停課日不排課。
@@ -331,9 +331,9 @@ function tile(a){
 }
 function pairedCard(a){
  const range=a.start!==a.end;
- return '<article><strong>'+fmt(a.start)+(range?'–'+fmt(a.end):'（'+week[D(a.start).getUTCDay()]+'）')+'</strong><h3>'+a.title+'</h3>'+a.parts.map(x=>{
+ return '<article><strong>'+fmt(a.start)+(range?'–'+fmt(a.end):'（'+week[D(a.start).getUTCDay()]+'）')+'</strong><h3>'+a.title+'</h3>'+(a.info[0]==='2027-05-02'?'<p>登島、繞島、登燈塔、潮境藍色公路海上巡航，約 3.5～4 小時。船票含基本船險。</p>':'')+a.parts.map(x=>{
  const dateText=range?fmt(x.start)+(x.end!==x.start?'–'+fmt(x.end):'')+'・':'';
- return '<div class="ffpart"><div class="choice"><span class="badge t'+x.k+'">'+types[x.k]+'</span><strong>'+a.info[x.url===a.info[3]?5:6]+'</strong>'+(x.end<now?'<em>已結束</em>':'')+'</div><p>'+dateText+[x.time,x.ageOrBilling,x.place].join('・')+'</p>'+(x.fee?'<p class="fee">'+x.fee+'</p>':'')+(x.end<now?'':'<a class="ffhit" href="'+base+x.url+'" aria-label="'+a.title+'・'+types[x.k]+'"></a>')+'</div>' 
+ return '<div class="ffpart"><div class="choice"><span class="badge t'+x.k+'">'+types[x.k]+'</span><strong>'+a.info[x.url===a.info[3]?5:6]+'</strong>'+(x.end<now?'<em>已結束</em>':'')+'</div><p>'+dateText+[x.time,x.ageOrBilling,x.place].join('・')+'</p>'+(x.fee?'<p class="fee">'+x.fee.replace('登島、繞島、登燈塔、潮境藍色公路海上巡航，約 3.5～4 小時。含基本船險。','')+'</p>':'')+(x.end<now?'':'<a class="ffhit" href="'+base+x.url+'" aria-label="'+a.title+'・'+types[x.k]+'"></a>')+'</div>' 
  }).join('')+'</article>'
 }
 function render(){
